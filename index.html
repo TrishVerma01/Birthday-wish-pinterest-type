@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Quicksand:wght@400;600&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Quicksand', sans-serif;
+background:linear-gradient(135deg,#fffaf0,#fde2e4,#f9f7f3);
+overflow:hidden;
+position:relative;
+}
+
+/* soft glow blobs */
+body::before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle,#f8c8dc,transparent 70%);
+top:-100px;
+left:-100px;
+filter:blur(80px);
+opacity:0.5;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle,#ffe5b4,transparent 70%);
+bottom:-100px;
+right:-100px;
+filter:blur(80px);
+opacity:0.5;
+}
+
+/* Improved Sparkles */
+.sparkle{
+position:absolute;
+width:10px;
+height:10px;
+background:rgba(255,255,255,0.9);
+border-radius:50%;
+box-shadow:0 0 8px rgba(255,255,255,0.8);
+opacity:0.9;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) translateX(0);
+}
+100%{
+transform:translateY(-10vh) translateX(30px);
+}
+}
+
+.card{
+background:white;
+padding:60px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+text-align:center;
+width:650px;
+animation:fadeIn 0.8s ease;
+position:relative;
+z-index:2;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+font-family:'Allura', cursive;
+font-size:60px;
+color:#d88c9a;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+color:#777;
+line-height:1.8;
+}
+
+button{
+margin:15px;
+padding:12px 30px;
+border-radius:50px;
+border:none;
+font-size:14px;
+cursor:pointer;
+transition:0.3s ease;
+font-weight:600;
+}
+
+.yes{
+background:#f8c8dc;
+color:#5c3a3a;
+}
+
+.yes:hover{
+background:#f4b6cc;
+}
+
+.no{
+background:transparent;
+border:1px solid #ddd;
+color:#999;
+position:relative;
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+animation:fall 2s linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const affirmations=[
+"You are growing into someone strong and lovely!",
+"You are allowed to take up space when you don't feel things working out for you!",
+"You are deserving of love and big dreams!",
+"You are becoming more yourself every year!",
+"You will be patient with yourself too!"
+];
+
+let step=0;
+
+/* Improved floating sparkles */
+for(let i=0;i<35;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"%";
+s.style.animationDuration=(8+Math.random()*6)+"s";
+s.style.width=(6+Math.random()*8)+"px";
+s.style.height=s.style.width;
+s.style.opacity=0.6 + Math.random()*0.4;
+document.body.appendChild(s);
+}
+
+function showCard(content){
+document.getElementById("app").innerHTML=
+`<div class="card">${content}</div>`;
+}
+
+function start(){
+showCard(`
+<h1>Happy Birthday</h1>
+<p>Now that you're one year older...</p>
+<button class="yes" onclick="intro()">Continue</button>
+`);
+}
+
+function intro(){
+showCard(`
+<h1>A little reminder 🤍</h1>
+<p>I need you to say these affirmations today.</p>
+<button class="yes" onclick="nextAffirmation()">I'm ready</button>
+`);
+}
+
+function nextAffirmation(){
+if(step>=affirmations.length){
+finalMessage();
+return;
+}
+
+showCard(`
+<h1>${affirmations[step]}</h1>
+<button class="yes" onclick="accept()">I'll remember this always</button>
+<button class="no" id="noBtn">Doesn't matter</button>
+`);
+
+document.getElementById("noBtn").addEventListener("mouseover",()=>{
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*70+"%";
+btn.style.left=Math.random()*70+"%";
+});
+}
+
+function confettiExplosion(){
+for(let i=0;i<25;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"%";
+conf.style.background=["#f8c8dc","#ffe5b4","#ffffff"][Math.floor(Math.random()*3)];
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),2000);
+}
+}
+
+function accept(){
+confettiExplosion();
+step++;
+setTimeout(nextAffirmation,600);
+}
+
+function finalMessage(){
+showCard(`
+<h1>✨ Happy Birthday ✨</h1>
+<p>
+May this year feel softer, fuller, and brighter.  
+May you grow gently, dream boldly,  
+and never forget how much light you carry.
+Stay strong and focused. You're young and free — don't
+restrict yourself. Grow. Learn. Make mistakes.
+I'll be more than happy to see you grow.  
+
+The world is better with you in it.
+</p>
+`);
+}
+
+start();
+
+</script>
+</body>
+</html>
